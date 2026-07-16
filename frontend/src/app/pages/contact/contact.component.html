@@ -1,0 +1,122 @@
+<section class="relative overflow-hidden pb-24 pt-40 sm:pt-48">
+  <div class="absolute inset-0 -z-10 bg-spark-radial opacity-70"></div>
+  <div class="mx-auto max-w-6xl px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-16 lg:grid-cols-[1fr_1.2fr]">
+      <div snReveal>
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-spark-500">Contact</p>
+        <h1 class="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
+          Let's talk about your workflows
+        </h1>
+        <p class="mt-6 text-lg text-[rgb(var(--sn-text-muted))]">
+          Whether you're evaluating SparkNode for your team or need help with an enterprise
+          rollout, we usually reply within one business day.
+        </p>
+
+        <div class="mt-10 space-y-5">
+          <div class="flex items-center gap-4">
+            <span class="glass flex h-11 w-11 items-center justify-center rounded-xl text-spark-500">
+              <sn-icon name="mail" class="h-5 w-5" />
+            </span>
+            <div>
+              <p class="text-sm font-semibold">Email us</p>
+              <p class="text-sm text-[rgb(var(--sn-text-muted))]">hello&#64;sparknode.app</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="glass flex h-11 w-11 items-center justify-center rounded-xl text-node-500">
+              <sn-icon name="phone" class="h-5 w-5" />
+            </span>
+            <div>
+              <p class="text-sm font-semibold">Call us</p>
+              <p class="text-sm text-[rgb(var(--sn-text-muted))]">+1 (415) 555-0132</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="glass flex h-11 w-11 items-center justify-center rounded-xl text-spark-500">
+              <sn-icon name="map-pin" class="h-5 w-5" />
+            </span>
+            <div>
+              <p class="text-sm font-semibold">Headquarters</p>
+              <p class="text-sm text-[rgb(var(--sn-text-muted))]">Remote-first · San Francisco, CA</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div snReveal [snRevealDelay]="120">
+        <sn-glass-card class="block">
+          @if (state() === 'success') {
+            <div class="flex flex-col items-center py-10 text-center">
+              <span class="flex h-14 w-14 items-center justify-center rounded-full bg-node-500/15 text-node-500">
+                <sn-icon name="check" class="h-6 w-6" />
+              </span>
+              <h3 class="mt-4 text-lg font-semibold">Message sent</h3>
+              <p class="mt-2 max-w-xs text-sm text-[rgb(var(--sn-text-muted))]">
+                Thanks for reaching out — a member of our team will get back to you shortly.
+              </p>
+              <sn-button variant="glass" class="mt-6" (click)="state.set('idle')">Send another message</sn-button>
+            </div>
+          } @else {
+            <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-5" novalidate>
+              <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="name" class="text-sm font-medium">Full name</label>
+                  <input
+                    id="name"
+                    type="text"
+                    formControlName="name"
+                    placeholder="Jane Cooper"
+                    class="mt-1.5 w-full rounded-xl border bg-transparent px-4 py-2.5 text-sm outline-none transition-colors"
+                    [class]="fieldBorderClass('name')"
+                  />
+                </div>
+                <div>
+                  <label for="email" class="text-sm font-medium">Work email</label>
+                  <input
+                    id="email"
+                    type="email"
+                    formControlName="email"
+                    placeholder="jane&#64;company.com"
+                    class="mt-1.5 w-full rounded-xl border bg-transparent px-4 py-2.5 text-sm outline-none transition-colors"
+                    [class]="fieldBorderClass('email')"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="company" class="text-sm font-medium">Company <span class="text-[rgb(var(--sn-text-muted))]">(optional)</span></label>
+                <input
+                  id="company"
+                  type="text"
+                  formControlName="company"
+                  placeholder="Acme Inc."
+                  class="mt-1.5 w-full rounded-xl border border-ink-900/15 bg-transparent px-4 py-2.5 text-sm outline-none transition-colors dark:border-white/15"
+                />
+              </div>
+
+              <div>
+                <label for="message" class="text-sm font-medium">How can we help?</label>
+                <textarea
+                  id="message"
+                  rows="5"
+                  formControlName="message"
+                  placeholder="Tell us a bit about your team and what you're hoping to automate..."
+                  class="mt-1.5 w-full resize-none rounded-xl border bg-transparent px-4 py-2.5 text-sm outline-none transition-colors"
+                  [class]="fieldBorderClass('message')"
+                ></textarea>
+              </div>
+
+              @if (state() === 'error') {
+                <p class="text-sm text-red-500">Something went wrong sending your message. Please try again.</p>
+              }
+
+              <sn-button type="submit" variant="primary" class="w-full" [disabled]="state() === 'submitting'">
+                {{ state() === 'submitting' ? 'Sending…' : 'Send message' }}
+              </sn-button>
+            </form>
+          }
+        </sn-glass-card>
+      </div>
+    </div>
+  </div>
+</section>

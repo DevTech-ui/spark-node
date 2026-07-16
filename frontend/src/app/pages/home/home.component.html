@@ -1,0 +1,211 @@
+<!-- Hero -->
+<section class="relative overflow-hidden pb-24 pt-40 sm:pt-48">
+  <div class="absolute inset-0 -z-10 bg-spark-radial"></div>
+  <div class="absolute left-1/2 top-24 -z-10 h-72 w-72 -translate-x-1/2 animate-float-slow rounded-full bg-spark-400/20 blur-3xl"></div>
+  <div class="absolute right-10 top-96 -z-10 h-72 w-72 animate-float-slower rounded-full bg-node-400/20 blur-3xl"></div>
+
+  <div class="mx-auto max-w-4xl px-6 text-center lg:px-8">
+    <div snReveal class="flex justify-center">
+      <sn-badge>24 templates and growing</sn-badge>
+    </div>
+
+    <h1 snReveal [snRevealDelay]="100" class="mt-8 font-display text-4xl font-bold tracking-tight sm:text-6xl">
+      Premium templates for
+      <br />
+      <span class="text-gradient">your next project.</span>
+    </h1>
+
+    <p snReveal [snRevealDelay]="200" class="mx-auto mt-6 max-w-2xl text-lg text-[rgb(var(--sn-text-muted))]">
+      SparkNode is a marketplace of fully-coded web templates — SaaS marketing sites, admin
+      dashboards, landing pages, and more. Buy once, own it forever.
+    </p>
+
+    <div snReveal [snRevealDelay]="300" class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <a routerLink="/templates">
+        <sn-button variant="primary" size="lg">
+          Browse templates
+          <sn-icon icon-right name="arrow-right" class="h-4 w-4" />
+        </sn-button>
+      </a>
+      <a routerLink="/why-sparknode">
+        <sn-button variant="glass" size="lg">Why SparkNode</sn-button>
+      </a>
+    </div>
+
+    <p snReveal [snRevealDelay]="380" class="mt-6 text-xs text-[rgb(var(--sn-text-muted))]">
+      Pay once · Commercial license included · Lifetime updates
+    </p>
+  </div>
+</section>
+
+<!-- Featured templates -->
+<section class="pb-24 sm:pb-32">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <sn-section-heading
+      eyebrow="Featured"
+      title="Our most popular templates"
+      description="Hand-picked templates our customers ship with most often."
+    />
+
+    <div class="mt-14">
+      @if (loadingFeatured()) {
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          @for (i of [1, 2, 3]; track i) {
+            <div class="glass-panel h-64 animate-pulse"></div>
+          }
+        </div>
+      } @else if (featuredProducts().length > 0) {
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          @for (product of featuredProducts(); track product.id; let i = $index) {
+            <div snReveal [snRevealDelay]="i * 80">
+              <sn-product-card [product]="product" />
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="glass-panel mx-auto max-w-md p-8 text-center text-sm text-[rgb(var(--sn-text-muted))]">
+          Templates will appear here once the API and database are connected.
+        </div>
+      }
+    </div>
+
+    <div snReveal class="mt-10 text-center">
+      <a routerLink="/templates">
+        <sn-button variant="outline">View all templates</sn-button>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Logo strip -->
+<section class="border-y border-ink-900/10 py-10 dark:border-white/10">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <p snReveal class="text-center text-xs font-semibold uppercase tracking-[0.2em] text-[rgb(var(--sn-text-muted))]">
+      Trusted by developers and studios building for
+    </p>
+    <div snReveal [snRevealDelay]="100" class="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-6 opacity-70">
+      @for (logo of logos; track logo) {
+        <span class="font-display text-lg font-semibold text-[rgb(var(--sn-text-muted))]">{{ logo }}</span>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section id="features" class="py-24 sm:py-32">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <sn-section-heading
+      eyebrow="Why buy from SparkNode"
+      title="Everything you'd expect from a premium template — and then some"
+      description="No subscriptions, no page builders, no surprises. Just clean code you actually own."
+    />
+
+    <div class="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      @for (feature of features; track feature.title; let i = $index) {
+        <div snReveal [snRevealDelay]="i * 70">
+          <sn-glass-card [glow]="feature.glow" class="block h-full">
+            <div
+              class="mb-5 flex h-11 w-11 items-center justify-center rounded-xl"
+              [class]="feature.glow === 'spark' ? 'bg-spark-400/15 text-spark-500' : 'bg-node-400/15 text-node-500'"
+            >
+              <sn-icon [name]="feature.icon" class="h-5 w-5" />
+            </div>
+            <h3 class="text-lg font-semibold">{{ feature.title }}</h3>
+            <p class="mt-2 text-sm text-[rgb(var(--sn-text-muted))]">{{ feature.description }}</p>
+          </sn-glass-card>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="relative overflow-hidden py-24 sm:py-32">
+  <div class="absolute inset-0 -z-10 bg-spark-radial opacity-60"></div>
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <sn-section-heading
+      eyebrow="How it works"
+      title="From browsing to shipping in three steps"
+      description="No accounts required to buy. No recurring charges. Just pick a template and go."
+    />
+
+    <div class="mt-16 grid grid-cols-1 gap-8 md:grid-cols-3">
+      @for (step of steps; track step.index; let i = $index) {
+        <div snReveal [snRevealDelay]="i * 100" class="relative">
+          <span class="font-display text-5xl font-bold text-ink-900/10 dark:text-white/10">
+            {{ step.index }}
+          </span>
+          <h3 class="mt-4 text-lg font-semibold">{{ step.title }}</h3>
+          <p class="mt-2 text-sm text-[rgb(var(--sn-text-muted))]">{{ step.description }}</p>
+          @if (i < steps.length - 1) {
+            <div class="absolute right-[-1rem] top-6 hidden h-px w-8 bg-gradient-to-r from-spark-400 to-transparent md:block"></div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="py-16">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="glass-panel grid grid-cols-2 gap-8 p-10 sm:grid-cols-4">
+      @for (stat of stats; track stat.label) {
+        <div snReveal class="text-center">
+          <p class="font-display text-3xl font-bold text-gradient sm:text-4xl">{{ stat.value }}</p>
+          <p class="mt-2 text-xs uppercase tracking-wide text-[rgb(var(--sn-text-muted))]">{{ stat.label }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-24 sm:py-32">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <sn-section-heading eyebrow="Loved by builders" title="Teams ship real products with SparkNode templates" />
+
+    <div class="mt-16 grid grid-cols-1 gap-6 lg:grid-cols-3">
+      @for (t of testimonials; track t.name; let i = $index) {
+        <div snReveal [snRevealDelay]="i * 90">
+          <sn-glass-card class="flex h-full flex-col">
+            <sn-icon name="sparkles" class="h-5 w-5 text-spark-400" />
+            <p class="mt-4 flex-1 text-sm leading-relaxed text-[rgb(var(--sn-text))]">“{{ t.quote }}”</p>
+            <div class="mt-6 flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-spark-gradient text-xs font-semibold text-white">
+                {{ t.initials }}
+              </span>
+              <div>
+                <p class="text-sm font-semibold">{{ t.name }}</p>
+                <p class="text-xs text-[rgb(var(--sn-text-muted))]">{{ t.role }}</p>
+              </div>
+            </div>
+          </sn-glass-card>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="pb-24 sm:pb-32">
+  <div class="mx-auto max-w-5xl px-6 lg:px-8">
+    <div snReveal class="glass-panel bg-grain relative overflow-hidden px-8 py-16 text-center sm:px-16">
+      <div class="absolute inset-0 -z-10 bg-aurora opacity-10 animate-spin-slow"></div>
+      <h2 class="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+        Ready to find your next template?
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-[rgb(var(--sn-text-muted))]">
+        Browse the full library or get in touch if you need something custom.
+      </p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a routerLink="/templates">
+          <sn-button variant="primary" size="lg">Browse templates</sn-button>
+        </a>
+        <a routerLink="/contact">
+          <sn-button variant="outline" size="lg">Contact us</sn-button>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

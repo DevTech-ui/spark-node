@@ -1,0 +1,77 @@
+@if (product(); as p) {
+  <section class="relative overflow-hidden pb-24 pt-40 sm:pt-48">
+    <div class="absolute inset-0 -z-10 bg-spark-radial opacity-70"></div>
+    <div class="mx-auto max-w-5xl px-6 lg:px-8">
+      <a routerLink="/templates" class="inline-flex items-center gap-1.5 text-sm font-medium text-[rgb(var(--sn-text-muted))] hover:text-spark-500">
+        <sn-icon name="arrow-right" class="h-4 w-4 rotate-180" />
+        Back to templates
+      </a>
+
+      <div class="mt-6 grid grid-cols-1 gap-12 lg:grid-cols-[1.3fr_1fr]">
+        <div snReveal>
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-spark-500">{{ p.category }}</p>
+          <h1 class="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">{{ p.name }}</h1>
+          <p class="mt-4 text-lg text-[rgb(var(--sn-text-muted))]">{{ p.tagline }}</p>
+
+          <div class="glass-panel bg-grain relative mt-8 flex aspect-video items-center justify-center overflow-hidden">
+            <span class="font-display text-2xl font-bold text-gradient">{{ p.name }}</span>
+          </div>
+
+          <p class="mt-8 text-base leading-relaxed text-[rgb(var(--sn-text-muted))]">{{ p.description }}</p>
+
+          <div class="mt-8">
+            <h2 class="text-sm font-semibold uppercase tracking-wide text-[rgb(var(--sn-text-muted))]">
+              What's included
+            </h2>
+            <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              @for (feature of p.features; track feature) {
+                <li class="flex items-start gap-2.5 text-sm">
+                  <sn-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-node-500" />
+                  <span>{{ feature }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+
+        <div snReveal [snRevealDelay]="120">
+          <sn-glass-card glow="spark" class="sticky top-28 block">
+            <p class="font-display text-4xl font-bold">{{ p.priceCents | price }}</p>
+            <p class="mt-1 text-sm text-[rgb(var(--sn-text-muted))]">One-time payment · lifetime updates</p>
+
+            <sn-button variant="primary" class="mt-6 w-full" (click)="buyNow()">Buy now</sn-button>
+            @if (p.demoUrl) {
+              <a [href]="p.demoUrl" target="_blank" rel="noopener" class="mt-3 block">
+                <sn-button variant="glass" class="w-full">Live demo</sn-button>
+              </a>
+            }
+
+            <div class="mt-6 flex flex-wrap gap-2">
+              @for (tech of p.techStack; track tech) {
+                <sn-badge>{{ tech }}</sn-badge>
+              }
+            </div>
+
+            <ul class="mt-6 space-y-2.5 border-t border-ink-900/10 pt-5 text-xs text-[rgb(var(--sn-text-muted))] dark:border-white/10">
+              <li class="flex items-center gap-2"><sn-icon name="shield" class="h-3.5 w-3.5" /> Commercial license included</li>
+              <li class="flex items-center gap-2"><sn-icon name="zap" class="h-3.5 w-3.5" /> Instant email delivery after purchase</li>
+              <li class="flex items-center gap-2"><sn-icon name="check" class="h-3.5 w-3.5" /> Pay with Google Pay or Cash App</li>
+            </ul>
+          </sn-glass-card>
+        </div>
+      </div>
+    </div>
+  </section>
+} @else if (loading()) {
+  <div class="flex min-h-[60vh] items-center justify-center pt-24">
+    <div class="h-10 w-10 animate-spin rounded-full border-2 border-spark-400 border-t-transparent"></div>
+  </div>
+} @else {
+  <section class="flex min-h-[60vh] flex-col items-center justify-center px-6 pt-24 text-center">
+    <h1 class="font-display text-3xl font-bold">Template not found</h1>
+    <p class="mt-3 text-[rgb(var(--sn-text-muted))]">This template may have been removed or renamed.</p>
+    <a routerLink="/templates" class="mt-6">
+      <sn-button variant="primary">Browse templates</sn-button>
+    </a>
+  </section>
+}

@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx ng *)",
+      "Bash(PORT=4300 node dist/frontend/server/server.mjs)",
+      "Bash(curl -s http://localhost:4300/)",
+      "Bash(curl -s http://localhost:4300/pricing)",
+      "Bash(powershell -Command \"Get-Process node -ErrorAction SilentlyContinue | Stop-Process -Force\")"
+    ]
+  }
+}

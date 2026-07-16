@@ -1,0 +1,24 @@
+<sn-glass-card glow="spark" class="block h-full">
+  <div class="flex items-start justify-between gap-3">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wide text-spark-500">{{ product().category }}</p>
+      <h3 class="mt-1 text-lg font-semibold">{{ product().name }}</h3>
+    </div>
+    <p class="font-display text-xl font-bold text-gradient">{{ product().priceCents | price }}</p>
+  </div>
+
+  <p class="mt-3 text-sm text-[rgb(var(--sn-text-muted))]">{{ product().tagline }}</p>
+
+  <div class="mt-4 flex flex-wrap gap-2">
+    @for (tech of product().techStack; track tech) {
+      <sn-badge>{{ tech }}</sn-badge>
+    }
+  </div>
+
+  <div class="mt-6 flex items-center gap-3">
+    <a [routerLink]="['/templates', product().slug]" class="flex-1">
+      <sn-button variant="outline" size="sm" class="w-full">Details</sn-button>
+    </a>
+    <sn-button variant="primary" size="sm" class="flex-1" (click)="buyNow()">Buy now</sn-button>
+  </div>
+</sn-glass-card>

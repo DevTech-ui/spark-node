@@ -1,0 +1,78 @@
+<section class="relative overflow-hidden pb-20 pt-40 sm:pt-48">
+  <div class="absolute inset-0 -z-10 bg-spark-radial opacity-70"></div>
+  <div class="mx-auto max-w-3xl px-6 text-center lg:px-8">
+    <p snReveal class="text-sm font-semibold uppercase tracking-[0.2em] text-spark-500">Why SparkNode</p>
+    <h1 snReveal [snRevealDelay]="80" class="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
+      What you get with every template you buy
+    </h1>
+    <p snReveal [snRevealDelay]="160" class="mt-6 text-lg text-[rgb(var(--sn-text-muted))]">
+      No subscriptions, no page builders, no locked-down themes. Just clean, ownable code and the
+      support to back it up.
+    </p>
+  </div>
+</section>
+
+<section class="pb-24 sm:pb-32">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      @for (group of groups; track group.title; let i = $index) {
+        <div snReveal [snRevealDelay]="i * 90">
+          <sn-glass-card [glow]="group.glow" class="block h-full">
+            <div
+              class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl"
+              [class]="group.glow === 'spark' ? 'bg-spark-400/15 text-spark-500' : 'bg-node-400/15 text-node-500'"
+            >
+              <sn-icon [name]="group.icon" class="h-6 w-6" />
+            </div>
+            <h2 class="text-xl font-semibold">{{ group.title }}</h2>
+            <p class="mt-2 text-sm text-[rgb(var(--sn-text-muted))]">{{ group.description }}</p>
+            <ul class="mt-5 space-y-3">
+              @for (point of group.points; track point) {
+                <li class="flex items-start gap-2.5 text-sm">
+                  <sn-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-node-500" />
+                  <span>{{ point }}</span>
+                </li>
+              }
+            </ul>
+          </sn-glass-card>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="pb-24 sm:pb-32">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <sn-section-heading
+      eyebrow="Stacks"
+      title="Built with the tools you already ship with"
+      description="Every template is available in multiple stacks, styled consistently across all of them."
+    />
+    <div class="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+      @for (name of stacks; track name; let i = $index) {
+        <div snReveal [snRevealDelay]="i * 40" class="glass-panel flex items-center justify-center px-4 py-6 text-center text-sm font-medium">
+          {{ name }}
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="pb-24 sm:pb-32">
+  <div class="mx-auto max-w-4xl px-6 text-center lg:px-8">
+    <div snReveal class="glass-panel bg-grain relative overflow-hidden px-8 py-14 sm:px-16">
+      <h2 class="font-display text-2xl font-bold sm:text-3xl">Find your next template</h2>
+      <p class="mx-auto mt-3 max-w-lg text-[rgb(var(--sn-text-muted))]">
+        Browse the full library — filter by category and stack to find the right fit.
+      </p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a routerLink="/templates">
+          <sn-button variant="primary" size="lg">Browse templates</sn-button>
+        </a>
+        <a routerLink="/contact">
+          <sn-button variant="glass" size="lg">Contact us</sn-button>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

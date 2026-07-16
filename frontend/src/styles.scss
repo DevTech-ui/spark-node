@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  color-scheme: light;
+  --sn-bg: 244 245 251;
+  --sn-bg-elevated: 255 255 255;
+  --sn-surface: 255 255 255;
+  --sn-surface-glass: 255 255 255;
+  --sn-border: 20 20 43;
+  --sn-text: 20 20 43;
+  --sn-text-muted: 73 74 147;
+  --sn-glass-alpha: 0.6;
+  --sn-glass-border-alpha: 0.35;
+  --sn-noise-opacity: 0.035;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --sn-bg: 10 10 24;
+  --sn-bg-elevated: 20 20 43;
+  --sn-surface: 20 20 43;
+  --sn-surface-glass: 37 37 64;
+  --sn-border: 255 255 255;
+  --sn-text: 244 245 251;
+  --sn-text-muted: 167 171 219;
+  --sn-glass-alpha: 0.45;
+  --sn-glass-border-alpha: 0.14;
+  --sn-noise-opacity: 0.05;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--sn-text-muted) / 0.4) transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: rgb(var(--sn-bg));
+  color: rgb(var(--sn-text));
+  transition: background-color 0.35s ease, color 0.35s ease;
+  min-height: 100dvh;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+::selection {
+  background: rgb(253 92 10 / 0.28);
+  color: rgb(var(--sn-text));
+}
+
+/* Glassmorphism surface primitive */
+.glass {
+  background: rgb(var(--sn-surface-glass) / var(--sn-glass-alpha));
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgb(var(--sn-border) / var(--sn-glass-border-alpha));
+}
+
+.glass-panel {
+  @apply glass rounded-2xl shadow-glass;
+}
+
+.glass-nav {
+  background: rgb(var(--sn-surface-glass) / 0.72);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgb(var(--sn-border) / var(--sn-glass-border-alpha));
+}
+
+/* Gradient text */
+.text-gradient {
+  background-image: linear-gradient(120deg, #fd5c0a, #ff9d4d 45%, #22a382);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 8s ease infinite;
+}
+
+/* Grain texture overlay for depth without heavy images */
+.bg-grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--sn-noise-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Scroll-reveal utility, toggled by IntersectionObserver directive */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Focus visibility for accessibility */
+:focus-visible {
+  outline: 2px solid rgb(253 92 10 / 0.8);
+  outline-offset: 2px;
+  border-radius: 4px;
+}

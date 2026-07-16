@@ -1,0 +1,57 @@
+<section class="relative overflow-hidden pb-16 pt-40 sm:pt-48">
+  <div class="absolute inset-0 -z-10 bg-spark-radial opacity-70"></div>
+  <div class="mx-auto max-w-3xl px-6 text-center lg:px-8">
+    <p snReveal class="text-sm font-semibold uppercase tracking-[0.2em] text-spark-500">Templates</p>
+    <h1 snReveal [snRevealDelay]="80" class="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
+      Premium templates, fully coded and ready to ship
+    </h1>
+    <p snReveal [snRevealDelay]="160" class="mt-6 text-lg text-[rgb(var(--sn-text-muted))]">
+      Every template includes lifetime updates and a commercial license — no subscriptions, pay once.
+    </p>
+  </div>
+</section>
+
+<section class="pb-24 sm:pb-32">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div snReveal class="flex flex-wrap justify-center gap-2">
+      @for (category of categories; track category) {
+        <button
+          type="button"
+          (click)="selectCategory(category)"
+          class="rounded-full px-4 py-2 text-sm font-medium transition-colors"
+          [class]="activeCategory() === category ? 'bg-spark-gradient text-white' : 'glass text-[rgb(var(--sn-text-muted))] hover:text-spark-500'"
+        >
+          {{ category }}
+        </button>
+      }
+    </div>
+
+    <div class="mt-12">
+      @if (loading()) {
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+            <div class="glass-panel h-64 animate-pulse"></div>
+          }
+        </div>
+      } @else if (errored()) {
+        <div class="glass-panel mx-auto max-w-md p-8 text-center">
+          <p class="text-sm text-[rgb(var(--sn-text-muted))]">
+            We couldn't load templates right now — the API may be offline. Please try again shortly.
+          </p>
+        </div>
+      } @else if (products().length === 0) {
+        <div class="glass-panel mx-auto max-w-md p-8 text-center">
+          <p class="text-sm text-[rgb(var(--sn-text-muted))]">No templates found in this category yet.</p>
+        </div>
+      } @else {
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          @for (product of products(); track product.id; let i = $index) {
+            <div snReveal [snRevealDelay]="i * 60">
+              <sn-product-card [product]="product" />
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>

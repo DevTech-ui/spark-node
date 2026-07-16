@@ -1,0 +1,7 @@
+/why-sparknode
+/about
+/contact
+/login
+/register
+/checkout/success
+/checkout/cancelled

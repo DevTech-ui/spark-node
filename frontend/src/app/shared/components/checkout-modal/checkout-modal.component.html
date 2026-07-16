@@ -1,0 +1,170 @@
+@if (modal.activeProduct(); as product) {
+  <div class="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto px-4 py-8">
+    <button
+      type="button"
+      class="fixed inset-0 bg-ink-950/60 backdrop-blur-sm"
+      aria-label="Close checkout"
+      (click)="close()"
+    ></button>
+
+    <div class="glass-panel bg-grain relative w-full max-w-md p-8 shadow-glass-lg animate-fade-up">
+      <button
+        type="button"
+        (click)="close()"
+        aria-label="Close"
+        class="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full text-[rgb(var(--sn-text-muted))] transition-colors hover:bg-ink-900/5 dark:hover:bg-white/5"
+      >
+        <sn-icon name="arrow-right" class="h-4 w-4 rotate-45" />
+      </button>
+
+      <div class="flex justify-center">
+        <sn-logo size="sm" />
+      </div>
+
+      @if (step() === 'error') {
+        <div class="flex flex-col items-center py-8 text-center">
+          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-red-500/10 text-red-500">
+            <sn-icon name="shield" class="h-5 w-5" />
+          </span>
+          <p class="mt-4 text-sm font-semibold">Checkout unavailable</p>
+          <p class="mt-2 max-w-xs text-sm text-[rgb(var(--sn-text-muted))]">{{ errorMessage() }}</p>
+          <sn-button variant="glass" class="mt-6" (click)="backToDetails()">Try again</sn-button>
+        </div>
+      } @else {
+        <div [class.hidden]="step() !== 'details'">
+          <h2 class="mt-5 text-center text-lg font-bold">
+            Buy {{ product.name }} for {{ product.priceCents | price }}
+          </h2>
+          <p class="mx-auto mt-2 max-w-xs text-center text-sm text-[rgb(var(--sn-text-muted))]">
+            Once your purchase is complete, we'll email you a secure link to download
+            {{ product.name }}.
+          </p>
+
+          <form [formGroup]="form" (ngSubmit)="submitDetails()" class="mt-7 space-y-4" novalidate>
+            <div>
+              <label for="checkout-email" class="text-sm font-medium">Email address</label>
+              <input
+                id="checkout-email"
+                type="email"
+                formControlName="email"
+                placeholder="you&#64;company.com"
+                class="mt-1.5 w-full rounded-xl border border-ink-900/15 bg-transparent px-4 py-2.5 text-sm outline-none transition-colors focus:border-spark-400 dark:border-white/15"
+              />
+            </div>
+
+            <div>
+              <label for="checkout-country" class="text-sm font-medium">Country</label>
+              <select
+                id="checkout-country"
+                formControlName="country"
+                class="mt-1.5 w-full rounded-xl border border-ink-900/15 bg-transparent px-4 py-2.5 text-sm outline-none transition-colors focus:border-spark-400 dark:border-white/15"
+              >
+                @for (country of countries; track country) {
+                  <option [value]="country">{{ country }}</option>
+                }
+              </select>
+            </div>
+
+            <sn-button type="submit" variant="primary" class="w-full" [disabled]="submittingDetails()">
+              {{ submittingDetails() ? 'Preparing checkout...' : 'Continue to payment' }}
+              @if (!submittingDetails()) {
+                <sn-icon icon-right name="arrow-right" class="h-4 w-4" />
+              }
+            </sn-button>
+          </form>
+
+          <p class="mt-5 flex items-center justify-center gap-1.5 text-center text-xs text-[rgb(var(--sn-text-muted))]">
+            <sn-icon name="shield" class="h-3.5 w-3.5" />
+            TapTapUp and Google Pay accepted
+          </p>
+        </div>
+
+        <div [class.hidden]="step() !== 'payment'">
+          <h2 class="mt-5 text-center text-lg font-bold">Pay {{ product.priceCents | price }}</h2>
+          <p class="mx-auto mt-2 max-w-xs text-center text-sm text-[rgb(var(--sn-text-muted))]">
+            Choose a payment method to finish buying {{ product.name }}.
+          </p>
+
+          <div class="mt-6 space-y-3">
+            <button
+              type="button"
+              (click)="selectPaymentMethod('taptapup')"
+              [class]="
+                selectedPaymentMethod() === 'taptapup'
+                  ? 'flex w-full items-center gap-3 rounded-xl border border-spark-400 bg-white/60 p-4 text-left shadow-soft transition-colors dark:bg-white/[0.03]'
+                  : 'flex w-full items-center gap-3 rounded-xl border border-ink-900/15 bg-white/60 p-4 text-left transition-colors dark:border-white/15 dark:bg-white/[0.03]'
+              "
+            >
+              <span
+                class="flex h-10 w-10 items-center justify-center rounded-lg bg-ink-950 text-xs font-black tracking-tight text-white"
+                aria-hidden="true"
+              >
+                TTU
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-sm font-semibold">Pay with TapTapUp</span>
+                <span class="block text-xs text-[rgb(var(--sn-text-muted))]">TapTapUp hosted checkout</span>
+              </span>
+              @if (selectedPaymentMethod() === 'taptapup') {
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-spark-400 text-ink-950">
+                  <sn-icon name="check" class="h-3.5 w-3.5" />
+                </span>
+              }
+            </button>
+
+            <button
+              type="button"
+              (click)="selectPaymentMethod('google-pay')"
+              [class]="
+                selectedPaymentMethod() === 'google-pay'
+                  ? 'flex w-full items-center gap-3 rounded-xl border border-spark-400 bg-white/60 p-4 text-left shadow-soft transition-colors dark:bg-white/[0.03]'
+                  : 'flex w-full items-center gap-3 rounded-xl border border-ink-900/15 bg-white/60 p-4 text-left transition-colors dark:border-white/15 dark:bg-white/[0.03]'
+              "
+            >
+              <span
+                class="flex h-10 w-10 items-center justify-center rounded-lg bg-white px-2 font-bold shadow-sm ring-1 ring-ink-900/10"
+                aria-hidden="true"
+              >
+                <span class="text-blue-600">G</span><span class="text-red-500">P</span><span class="text-yellow-500">a</span><span class="text-green-600">y</span>
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-sm font-semibold">Pay with Google Pay</span>
+                <span class="block text-xs text-[rgb(var(--sn-text-muted))]">Google Pay payment page</span>
+              </span>
+              @if (selectedPaymentMethod() === 'google-pay') {
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-spark-400 text-ink-950">
+                  <sn-icon name="check" class="h-3.5 w-3.5" />
+                </span>
+              }
+            </button>
+
+            @if (paymentError()) {
+              <p class="text-sm text-red-500">{{ paymentError() }}</p>
+            }
+
+            <sn-button
+              type="button"
+              variant="primary"
+              class="w-full"
+              [disabled]="submittingPayment()"
+              (click)="continuePayment()"
+            >
+              {{ submittingPayment() ? 'Creating payment session...' : 'Continue Payment' }}
+              @if (!submittingPayment()) {
+                <sn-icon icon-right name="arrow-right" class="h-4 w-4" />
+              }
+            </sn-button>
+          </div>
+
+          <button
+            type="button"
+            (click)="backToDetails()"
+            class="mt-4 w-full text-center text-xs font-medium text-[rgb(var(--sn-text-muted))] hover:text-spark-500"
+          >
+            Back to details
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+}
