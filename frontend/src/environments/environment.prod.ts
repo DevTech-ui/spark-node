@@ -1,6 +1,6 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://api.sparknode.app/api',
+  apiUrl: 'https://spark-node-sr1q.onrender.com/api',
   siteUrl: 'https://sparknode.app',
   squareApplicationId: '',
   squareLocationId: '',
