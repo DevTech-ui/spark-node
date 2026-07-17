@@ -13,15 +13,36 @@ const webhookRoutes = require('./routes/webhookRoutes');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 const { apiLimiter, authLimiter } = require('./middleware/rateLimit');
 
+const defaultAllowedOrigins = [
+  'http://localhost:4200',
+  'https://sparknode.app',
+  'https://spark-node-1.onrender.com',
+];
+
+function getAllowedOrigins() {
+  return (process.env.CLIENT_ORIGINS || process.env.CLIENT_ORIGIN || defaultAllowedOrigins.join(','))
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+}
+
 function createApp() {
   const app = express();
+  const allowedOrigins = getAllowedOrigins();
 
   app.set('trust proxy', 1);
 
   app.use(helmet());
   app.use(
     cors({
-      origin: process.env.CLIENT_ORIGIN || 'http://localhost:4200',
+      origin(origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+          callback(null, true);
+          return;
+        }
+
+        callback(new Error(`CORS blocked origin: ${origin}`));
+      },
       credentials: true,
     }),
   );
