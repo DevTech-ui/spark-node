@@ -14,6 +14,12 @@ const CATEGORIES: Array<ProductCategory | 'All'> = [
   'Website',
   'Portfolio',
   'Documentation',
+  'Angular App',
+  'Node.js API',
+  'WordPress Theme',
+  'Tailwind UI Kit',
+  'E-commerce',
+  'Mobile App',
 ];
 
 @Component({
@@ -36,7 +42,7 @@ export class TemplatesComponent implements OnInit {
     this.seo.update({
       title: 'Templates',
       description:
-        'Browse SparkNode’s library of premium, fully-coded web templates — SaaS marketing sites, admin dashboards, landing pages, and more.',
+        'Browse Assist Node’s library of premium, fully-coded web templates — SaaS marketing sites, admin dashboards, landing pages, and more.',
       path: '/templates',
     });
     this.loadProducts();

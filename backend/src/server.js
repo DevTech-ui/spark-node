@@ -10,7 +10,7 @@ async function start() {
     await connectDB();
     const app = createApp();
     app.listen(PORT, () => {
-      console.log(`[server] SparkNode API listening on port ${PORT}`);
+      console.log(`[server] Assist Node API listening on port ${PORT}`);
     });
   } catch (err) {
     console.error('[server] Failed to start:', err.message);

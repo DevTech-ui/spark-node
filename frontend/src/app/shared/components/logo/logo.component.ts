@@ -16,7 +16,7 @@ import { Component, input } from '@angular/core';
         </svg>
       </span>
       <span class="font-display font-bold tracking-tight">
-        Spark<span class="text-gradient">Node</span>
+        Assist<span class="text-gradient">Node</span>
       </span>
     </span>
   `,

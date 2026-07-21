@@ -77,7 +77,7 @@ const payOrder = asyncHandler(async (req, res) => {
     locationId: process.env.SQUARE_LOCATION_ID,
     referenceId: order._id.toString(),
     buyerEmailAddress: order.email,
-    note: `${order.productName} — SparkNode template`,
+    note: `${order.productName} — Assist Node template`,
   });
 
   const payment = response.payment;

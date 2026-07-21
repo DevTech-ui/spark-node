@@ -21,7 +21,7 @@ export class FooterComponent {
       title: 'Templates',
       links: [
         { label: 'Browse all', path: '/templates' },
-        { label: 'Why SparkNode', path: '/why-sparknode' },
+        { label: 'Why Assist Node', path: '/why-sparknode' },
       ],
     },
     {

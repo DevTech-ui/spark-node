@@ -39,7 +39,7 @@ export class ContactComponent implements OnInit {
     this.seo.update({
       title: 'Contact us',
       description:
-        'Get in touch with the SparkNode team — questions about pricing, security, or enterprise plans. We usually reply within one business day.',
+        'Get in touch with the Assist Node team — questions about pricing, security, or enterprise plans. We usually reply within one business day.',
       path: '/contact',
     });
   }

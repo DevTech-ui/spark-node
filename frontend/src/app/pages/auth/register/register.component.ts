@@ -38,7 +38,7 @@ export class RegisterComponent implements OnInit {
   ngOnInit(): void {
     this.seo.update({
       title: 'Create your account',
-      description: 'Create a free SparkNode account to speed up checkout and keep track of your template purchases.',
+      description: 'Create a free Assist Node account to speed up checkout and keep track of your template purchases.',
       path: '/register',
     });
   }

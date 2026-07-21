@@ -10,7 +10,7 @@ export interface SeoData {
   image?: string;
 }
 
-const SITE_NAME = 'SparkNode';
+const SITE_NAME = 'Assist Node';
 const DEFAULT_IMAGE = '/assets/og/sparknode-og.png';
 
 @Injectable({ providedIn: 'root' })

@@ -30,7 +30,7 @@ export class CheckoutSuccessComponent implements OnInit {
   ngOnInit(): void {
     this.seo.update({
       title: 'Purchase complete',
-      description: 'Your SparkNode template purchase was successful.',
+      description: 'Your Assist Node template purchase was successful.',
       path: '/checkout/success',
     });
   }

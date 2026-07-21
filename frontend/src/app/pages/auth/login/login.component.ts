@@ -30,7 +30,7 @@ export class LoginComponent implements OnInit {
   ngOnInit(): void {
     this.seo.update({
       title: 'Sign in',
-      description: 'Sign in to your SparkNode account to view order history and re-download your templates.',
+      description: 'Sign in to your Assist Node account to view order history and re-download your templates.',
       path: '/login',
     });
   }

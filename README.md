@@ -1,6 +1,6 @@
-# SparkNode
+# Assist Node
 
-SparkNode is a marketplace for premium, fully-coded web templates — Angular 18 (SSR) frontend,
+Assist Node is a marketplace for premium, fully-coded web templates — Angular 18 (SSR) frontend,
 Node/Express API, MongoDB. Original glassmorphism + gradient design system, dark/light mode,
 scroll animations, and SEO-friendly per-route metadata.
 

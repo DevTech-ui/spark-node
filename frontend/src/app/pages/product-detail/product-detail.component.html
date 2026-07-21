@@ -14,7 +14,11 @@
           <p class="mt-4 text-lg text-[rgb(var(--sn-text-muted))]">{{ p.tagline }}</p>
 
           <div class="glass-panel bg-grain relative mt-8 flex aspect-video items-center justify-center overflow-hidden">
-            <span class="font-display text-2xl font-bold text-gradient">{{ p.name }}</span>
+            @if (p.imageUrl) {
+              <img [src]="p.imageUrl" [alt]="p.name" class="h-full w-full object-cover" />
+            } @else {
+              <span class="font-display text-2xl font-bold text-gradient">{{ p.name }}</span>
+            }
           </div>
 
           <p class="mt-8 text-base leading-relaxed text-[rgb(var(--sn-text-muted))]">{{ p.description }}</p>
