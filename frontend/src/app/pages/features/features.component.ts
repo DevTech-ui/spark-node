@@ -33,9 +33,9 @@ export class FeaturesComponent implements OnInit {
 
   ngOnInit(): void {
     this.seo.update({
-      title: 'Why SparkNode',
+      title: 'Why Assist Node',
       description:
-        'What you get with every SparkNode template — clean production code, design source files, a commercial license, and lifetime updates.',
+        'What you get with every Assist Node template — clean production code, design source files, a commercial license, and lifetime updates.',
       path: '/why-sparknode',
     });
   }

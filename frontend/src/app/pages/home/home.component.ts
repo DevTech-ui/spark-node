@@ -62,7 +62,7 @@ export class HomeComponent implements OnInit {
     this.seo.update({
       title: 'Premium web templates for your next project',
       description:
-        'SparkNode is a marketplace of premium, fully-coded web templates — SaaS marketing sites, admin dashboards, landing pages, and more. Pay once, own it forever.',
+        'Assist Node is a marketplace of premium, fully-coded web templates — SaaS marketing sites, admin dashboards, landing pages, and more. Pay once, own it forever.',
       path: '/',
     });
 

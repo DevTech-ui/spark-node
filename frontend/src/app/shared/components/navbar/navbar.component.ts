@@ -23,7 +23,7 @@ export class NavbarComponent {
 
   protected readonly links: NavLink[] = [
     { label: 'Templates', path: '/templates' },
-    { label: 'Why SparkNode', path: '/why-sparknode' },
+    { label: 'Why Assist Node', path: '/why-sparknode' },
     { label: 'About', path: '/about' },
     { label: 'Contact', path: '/contact' },
   ];

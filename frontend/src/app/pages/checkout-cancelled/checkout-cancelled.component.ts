@@ -26,7 +26,7 @@ export class CheckoutCancelledComponent implements OnInit {
   ngOnInit(): void {
     this.seo.update({
       title: 'Checkout cancelled',
-      description: 'Your SparkNode checkout was cancelled — no charge was made.',
+      description: 'Your Assist Node checkout was cancelled — no charge was made.',
       path: '/checkout/cancelled',
     });
   }

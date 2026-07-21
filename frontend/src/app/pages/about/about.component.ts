@@ -39,7 +39,7 @@ export class AboutComponent implements OnInit {
     this.seo.update({
       title: 'About us',
       description:
-        'SparkNode is built by a small, remote-first team obsessed with shipping templates that are as clean under the hood as they look in the preview.',
+        'Assist Node is built by a small, remote-first team obsessed with shipping templates that are as clean under the hood as they look in the preview.',
       path: '/about',
     });
   }

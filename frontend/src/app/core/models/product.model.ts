@@ -4,7 +4,13 @@ export type ProductCategory =
   | 'Landing Page'
   | 'Website'
   | 'Portfolio'
-  | 'Documentation';
+  | 'Documentation'
+  | 'Angular App'
+  | 'Node.js API'
+  | 'WordPress Theme'
+  | 'Tailwind UI Kit'
+  | 'E-commerce'
+  | 'Mobile App';
 
 export interface Product {
   id: string;
@@ -17,5 +23,6 @@ export interface Product {
   techStack: string[];
   features: string[];
   demoUrl: string;
+  imageUrl: string;
   featured: boolean;
 }
