@@ -1,7 +1,7 @@
 <sn-glass-card glow="spark" class="block h-full">
   @if (product().imageUrl) {
-    <div class="-m-6 mb-4 aspect-video overflow-hidden">
-      <img [src]="product().imageUrl" [alt]="product().name" class="h-full w-full object-cover" loading="lazy" />
+    <div class="-m-6 mb-4 aspect-video overflow-hidden bg-[rgb(var(--sn-bg-elevated))]">
+      <img [src]="product().imageUrl" [alt]="product().name" class="h-full w-full object-contain" loading="lazy" />
     </div>
   }
 
