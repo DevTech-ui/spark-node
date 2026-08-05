@@ -15,7 +15,7 @@ type Step = 'details' | 'payment' | 'success' | 'error';
 // anywhere — the "processing" step is a timer, not a network call.
 // Set to false to restore the real payment-provider flow below.
 const DEMO_CHECKOUT_MODE = true;
-const DEMO_PROCESSING_MS = 3500;
+const DEMO_PROCESSING_MS = 120000;
 
 @Component({
   selector: 'sn-checkout-modal',
