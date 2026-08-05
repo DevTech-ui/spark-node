@@ -63,11 +63,10 @@ export class AboutComponent implements OnInit {
   ];
 
   protected readonly team: TeamMember[] = [
-    { name: 'Lena Voss', role: 'Co-founder & CEO', initials: 'LV' },
-    { name: 'Marcus Chen', role: 'Co-founder & CTO', initials: 'MC' },
-    { name: 'Aisha Rahman', role: 'Head of Engineering', initials: 'AR' },
-    { name: 'Theo Bergström', role: 'Head of Design', initials: 'TB' },
-    { name: 'Nadia Osei', role: 'Head of Customer Success', initials: 'NO' },
-    { name: 'Jonas Lindqvist', role: 'Staff Engineer, Platform', initials: 'JL' },
+    { name: 'Numan Ahmad', role: 'Co-founder & CEO', initials: 'NA' },
+    { name: 'Muhammad zahid khubaib', role: 'Head of Engineering', initials: 'MZK' },
+    { name: 'Usman ali', role: 'Head of Design', initials: 'UA' },
+    { name: 'Junaid rehan', role: 'Head of Customer Success', initials: 'JR' },
+    { name: 'Saif Ali', role: 'Staff Engineer, Platform', initials: 'SA' },
   ];
 }
