@@ -30,6 +30,17 @@
           <p class="mt-2 max-w-xs text-sm text-[rgb(var(--sn-text-muted))]">{{ errorMessage() }}</p>
           <sn-button variant="glass" class="mt-6" (click)="backToDetails()">Try again</sn-button>
         </div>
+      } @else if (step() === 'success') {
+        <div class="flex flex-col items-center py-8 text-center">
+          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-green-500/10 text-green-500">
+            <sn-icon name="check" class="h-5 w-5" />
+          </span>
+          <p class="mt-4 text-sm font-semibold">Payment Successful (Demo Mode)</p>
+          <p class="mt-2 max-w-xs text-sm text-[rgb(var(--sn-text-muted))]">
+            No real payment was processed. This confirmation is for UI demonstration only.
+          </p>
+          <sn-button variant="glass" class="mt-6" (click)="close()">Done</sn-button>
+        </div>
       } @else {
         <div [class.hidden]="step() !== 'details'">
           <h2 class="mt-5 text-center text-lg font-bold">
@@ -75,94 +86,203 @@
 
           <p class="mt-5 flex items-center justify-center gap-1.5 text-center text-xs text-[rgb(var(--sn-text-muted))]">
             <sn-icon name="shield" class="h-3.5 w-3.5" />
-            TapTapUp and Google Pay accepted
+            @if (demoMode) {
+              Secure checkout
+            } @else {
+              TapTapUp and Google Pay accepted
+            }
           </p>
         </div>
 
         <div [class.hidden]="step() !== 'payment'">
-          <h2 class="mt-5 text-center text-lg font-bold">Pay {{ product.priceCents | price }}</h2>
-          <p class="mx-auto mt-2 max-w-xs text-center text-sm text-[rgb(var(--sn-text-muted))]">
-            Choose a payment method to finish buying {{ product.name }}.
-          </p>
+          @if (demoMode) {
+            <h2 class="mt-5 text-center text-lg font-bold">Pay {{ product.priceCents | price }}</h2>
+            <p class="mx-auto mt-2 max-w-xs text-center text-sm text-[rgb(var(--sn-text-muted))]">
+              Enter card details to finish buying {{ product.name }}.
+            </p>
 
-          <div class="mt-6 space-y-3">
+            <p class="mt-4 rounded-lg bg-amber-500/10 px-3 py-2 text-center text-xs font-medium text-amber-600 dark:text-amber-400">
+              Demo Checkout – No real payment will be processed.
+            </p>
+
+            <div class="mt-4 flex items-center justify-center gap-2" aria-hidden="true">
+              <span class="rounded-md bg-white px-2 py-1 text-[10px] font-black tracking-wide text-blue-700 shadow-sm ring-1 ring-ink-900/10">VISA</span>
+              <span class="rounded-md bg-white px-2 py-1 text-[10px] font-black tracking-wide text-orange-600 shadow-sm ring-1 ring-ink-900/10">MASTERCARD</span>
+              <span class="rounded-md bg-white px-2 py-1 text-[10px] font-black tracking-wide text-sky-700 shadow-sm ring-1 ring-ink-900/10">AMEX</span>
+            </div>
+
+            <form [formGroup]="demoCardForm" (ngSubmit)="submitDemoCard()" class="mt-5 space-y-4" novalidate autocomplete="off">
+              <div>
+                <label for="card-holder" class="text-sm font-medium">Card Holder Name</label>
+                <input
+                  id="card-holder"
+                  type="text"
+                  formControlName="cardHolder"
+                  autocomplete="off"
+                  placeholder="Jane Doe"
+                  class="mt-1.5 w-full rounded-xl border border-ink-900/15 bg-transparent px-4 py-2.5 text-sm outline-none transition-colors focus:border-spark-400 dark:border-white/15"
+                />
+              </div>
+
+              <div>
+                <label for="card-number" class="text-sm font-medium">Card Number</label>
+                <input
+                  id="card-number"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="19"
+                  formControlName="cardNumber"
+                  autocomplete="off"
+                  placeholder="1234 1234 1234 1234"
+                  class="mt-1.5 w-full rounded-xl border border-ink-900/15 bg-transparent px-4 py-2.5 text-sm outline-none transition-colors focus:border-spark-400 dark:border-white/15"
+                />
+              </div>
+
+              <div class="flex gap-3">
+                <div class="flex-1">
+                  <label for="card-expiry" class="text-sm font-medium">Expiry Date</label>
+                  <input
+                    id="card-expiry"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="5"
+                    formControlName="expiry"
+                    autocomplete="off"
+                    placeholder="MM/YY"
+                    class="mt-1.5 w-full rounded-xl border border-ink-900/15 bg-transparent px-4 py-2.5 text-sm outline-none transition-colors focus:border-spark-400 dark:border-white/15"
+                  />
+                </div>
+                <div class="w-24">
+                  <label for="card-cvv" class="text-sm font-medium">CVV</label>
+                  <input
+                    id="card-cvv"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="4"
+                    formControlName="cvv"
+                    autocomplete="off"
+                    placeholder="123"
+                    class="mt-1.5 w-full rounded-xl border border-ink-900/15 bg-transparent px-4 py-2.5 text-sm outline-none transition-colors focus:border-spark-400 dark:border-white/15"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="billing-email" class="text-sm font-medium">Billing Email <span class="text-[rgb(var(--sn-text-muted))]">(optional)</span></label>
+                <input
+                  id="billing-email"
+                  type="email"
+                  formControlName="billingEmail"
+                  autocomplete="off"
+                  placeholder="you&#64;company.com"
+                  class="mt-1.5 w-full rounded-xl border border-ink-900/15 bg-transparent px-4 py-2.5 text-sm outline-none transition-colors focus:border-spark-400 dark:border-white/15"
+                />
+              </div>
+
+              <sn-button type="submit" variant="primary" class="w-full" [disabled]="submittingPayment()">
+                @if (submittingPayment()) {
+                  <span class="inline-flex items-center gap-2">
+                    <span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent"></span>
+                    Processing...
+                  </span>
+                } @else {
+                  Checkout
+                }
+              </sn-button>
+            </form>
+
             <button
               type="button"
-              (click)="selectPaymentMethod('taptapup')"
-              [class]="
-                selectedPaymentMethod() === 'taptapup'
-                  ? 'flex w-full items-center gap-3 rounded-xl border border-spark-400 bg-white/60 p-4 text-left shadow-soft transition-colors dark:bg-white/[0.03]'
-                  : 'flex w-full items-center gap-3 rounded-xl border border-ink-900/15 bg-white/60 p-4 text-left transition-colors dark:border-white/15 dark:bg-white/[0.03]'
-              "
+              (click)="backToDetails()"
+              class="mt-4 w-full text-center text-xs font-medium text-[rgb(var(--sn-text-muted))] hover:text-spark-500"
             >
-              <span
-                class="flex h-10 w-10 items-center justify-center rounded-lg bg-ink-950 text-xs font-black tracking-tight text-white"
-                aria-hidden="true"
-              >
-                TTU
-              </span>
-              <span class="min-w-0 flex-1">
-                <span class="block text-sm font-semibold">Pay with TapTapUp</span>
-                <span class="block text-xs text-[rgb(var(--sn-text-muted))]">TapTapUp hosted checkout</span>
-              </span>
-              @if (selectedPaymentMethod() === 'taptapup') {
-                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-spark-400 text-ink-950">
-                  <sn-icon name="check" class="h-3.5 w-3.5" />
-                </span>
-              }
+              Back to details
             </button>
+          } @else {
+            <h2 class="mt-5 text-center text-lg font-bold">Pay {{ product.priceCents | price }}</h2>
+            <p class="mx-auto mt-2 max-w-xs text-center text-sm text-[rgb(var(--sn-text-muted))]">
+              Choose a payment method to finish buying {{ product.name }}.
+            </p>
+
+            <div class="mt-6 space-y-3">
+              <button
+                type="button"
+                (click)="selectPaymentMethod('taptapup')"
+                [class]="
+                  selectedPaymentMethod() === 'taptapup'
+                    ? 'flex w-full items-center gap-3 rounded-xl border border-spark-400 bg-white/60 p-4 text-left shadow-soft transition-colors dark:bg-white/[0.03]'
+                    : 'flex w-full items-center gap-3 rounded-xl border border-ink-900/15 bg-white/60 p-4 text-left transition-colors dark:border-white/15 dark:bg-white/[0.03]'
+                "
+              >
+                <span
+                  class="flex h-10 w-10 items-center justify-center rounded-lg bg-ink-950 text-xs font-black tracking-tight text-white"
+                  aria-hidden="true"
+                >
+                  TTU
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-sm font-semibold">Pay with TapTapUp</span>
+                  <span class="block text-xs text-[rgb(var(--sn-text-muted))]">TapTapUp hosted checkout</span>
+                </span>
+                @if (selectedPaymentMethod() === 'taptapup') {
+                  <span class="flex h-6 w-6 items-center justify-center rounded-full bg-spark-400 text-ink-950">
+                    <sn-icon name="check" class="h-3.5 w-3.5" />
+                  </span>
+                }
+              </button>
+
+              <button
+                type="button"
+                (click)="selectPaymentMethod('google-pay')"
+                [class]="
+                  selectedPaymentMethod() === 'google-pay'
+                    ? 'flex w-full items-center gap-3 rounded-xl border border-spark-400 bg-white/60 p-4 text-left shadow-soft transition-colors dark:bg-white/[0.03]'
+                    : 'flex w-full items-center gap-3 rounded-xl border border-ink-900/15 bg-white/60 p-4 text-left transition-colors dark:border-white/15 dark:bg-white/[0.03]'
+                "
+              >
+                <span
+                  class="flex h-10 w-10 items-center justify-center rounded-lg bg-white px-2 font-bold shadow-sm ring-1 ring-ink-900/10"
+                  aria-hidden="true"
+                >
+                  <span class="text-blue-600">G</span><span class="text-red-500">P</span><span class="text-yellow-500">a</span><span class="text-green-600">y</span>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-sm font-semibold">Pay with Google Pay</span>
+                  <span class="block text-xs text-[rgb(var(--sn-text-muted))]">Google Pay payment page</span>
+                </span>
+                @if (selectedPaymentMethod() === 'google-pay') {
+                  <span class="flex h-6 w-6 items-center justify-center rounded-full bg-spark-400 text-ink-950">
+                    <sn-icon name="check" class="h-3.5 w-3.5" />
+                  </span>
+                }
+              </button>
+
+              @if (paymentError()) {
+                <p class="text-sm text-red-500">{{ paymentError() }}</p>
+              }
+
+              <sn-button
+                type="button"
+                variant="primary"
+                class="w-full"
+                [disabled]="submittingPayment()"
+                (click)="continuePayment()"
+              >
+                {{ submittingPayment() ? 'Creating payment session...' : 'Continue Payment' }}
+                @if (!submittingPayment()) {
+                  <sn-icon icon-right name="arrow-right" class="h-4 w-4" />
+                }
+              </sn-button>
+            </div>
 
             <button
               type="button"
-              (click)="selectPaymentMethod('google-pay')"
-              [class]="
-                selectedPaymentMethod() === 'google-pay'
-                  ? 'flex w-full items-center gap-3 rounded-xl border border-spark-400 bg-white/60 p-4 text-left shadow-soft transition-colors dark:bg-white/[0.03]'
-                  : 'flex w-full items-center gap-3 rounded-xl border border-ink-900/15 bg-white/60 p-4 text-left transition-colors dark:border-white/15 dark:bg-white/[0.03]'
-              "
+              (click)="backToDetails()"
+              class="mt-4 w-full text-center text-xs font-medium text-[rgb(var(--sn-text-muted))] hover:text-spark-500"
             >
-              <span
-                class="flex h-10 w-10 items-center justify-center rounded-lg bg-white px-2 font-bold shadow-sm ring-1 ring-ink-900/10"
-                aria-hidden="true"
-              >
-                <span class="text-blue-600">G</span><span class="text-red-500">P</span><span class="text-yellow-500">a</span><span class="text-green-600">y</span>
-              </span>
-              <span class="min-w-0 flex-1">
-                <span class="block text-sm font-semibold">Pay with Google Pay</span>
-                <span class="block text-xs text-[rgb(var(--sn-text-muted))]">Google Pay payment page</span>
-              </span>
-              @if (selectedPaymentMethod() === 'google-pay') {
-                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-spark-400 text-ink-950">
-                  <sn-icon name="check" class="h-3.5 w-3.5" />
-                </span>
-              }
+              Back to details
             </button>
-
-            @if (paymentError()) {
-              <p class="text-sm text-red-500">{{ paymentError() }}</p>
-            }
-
-            <sn-button
-              type="button"
-              variant="primary"
-              class="w-full"
-              [disabled]="submittingPayment()"
-              (click)="continuePayment()"
-            >
-              {{ submittingPayment() ? 'Creating payment session...' : 'Continue Payment' }}
-              @if (!submittingPayment()) {
-                <sn-icon icon-right name="arrow-right" class="h-4 w-4" />
-              }
-            </sn-button>
-          </div>
-
-          <button
-            type="button"
-            (click)="backToDetails()"
-            class="mt-4 w-full text-center text-xs font-medium text-[rgb(var(--sn-text-muted))] hover:text-spark-500"
-          >
-            Back to details
-          </button>
+          }
         </div>
       }
     </div>

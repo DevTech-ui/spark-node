@@ -8,7 +8,14 @@ import { ButtonComponent } from '../button/button.component';
 import { IconComponent } from '../icon/icon.component';
 import { LogoComponent } from '../logo/logo.component';
 
-type Step = 'details' | 'payment' | 'error';
+type Step = 'details' | 'payment' | 'success' | 'error';
+
+// Client UI demo: shows a card-entry form instead of the real TapTapUp /
+// Google Pay providers. No card field is ever read, stored, or sent
+// anywhere — the "processing" step is a timer, not a network call.
+// Set to false to restore the real payment-provider flow below.
+const DEMO_CHECKOUT_MODE = true;
+const DEMO_PROCESSING_MS = 3500;
 
 @Component({
   selector: 'sn-checkout-modal',
@@ -21,6 +28,7 @@ export class CheckoutModalComponent {
   private readonly checkoutService = inject(CheckoutService);
   private readonly fb = inject(FormBuilder);
 
+  protected readonly demoMode = DEMO_CHECKOUT_MODE;
   protected readonly countries = COUNTRIES;
   protected readonly step = signal<Step>('details');
   protected readonly errorMessage = signal('');
@@ -34,6 +42,16 @@ export class CheckoutModalComponent {
   readonly form = this.fb.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
     country: ['United States', [Validators.required]],
+  });
+
+  // Demo-only card form. Values are never read outside of validity checks —
+  // nothing here is persisted, logged, or transmitted.
+  readonly demoCardForm = this.fb.nonNullable.group({
+    cardHolder: ['', [Validators.required]],
+    cardNumber: ['', [Validators.required]],
+    expiry: ['', [Validators.required]],
+    cvv: ['', [Validators.required]],
+    billingEmail: [''],
   });
 
   constructor() {
@@ -106,6 +124,19 @@ export class CheckoutModalComponent {
     });
   }
 
+  submitDemoCard(): void {
+    if (this.submittingPayment() || this.demoCardForm.invalid) {
+      this.demoCardForm.markAllAsTouched();
+      return;
+    }
+
+    this.submittingPayment.set(true);
+    setTimeout(() => {
+      this.submittingPayment.set(false);
+      this.step.set('success');
+    }, DEMO_PROCESSING_MS);
+  }
+
   private resetState(): void {
     this.step.set('details');
     this.errorMessage.set('');
@@ -115,5 +146,6 @@ export class CheckoutModalComponent {
     this.selectedPaymentMethod.set('taptapup');
     this.orderId = null;
     this.form.reset({ email: '', country: 'United States' });
+    this.demoCardForm.reset({ cardHolder: '', cardNumber: '', expiry: '', cvv: '', billingEmail: '' });
   }
 }
