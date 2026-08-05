@@ -187,6 +187,24 @@
   </div>
 </section>
 
+<!-- Team -->
+<section class="pb-24 sm:pb-32">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <sn-section-heading eyebrow="The team" title="A small crew, obsessed with the details" />
+    <div class="mt-14 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
+      @for (member of team; track member.name; let i = $index) {
+        <div snReveal [snRevealDelay]="i * 60" class="text-center">
+          <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-spark-gradient text-sm font-semibold text-white shadow-glow-spark">
+            {{ member.initials }}
+          </div>
+          <p class="mt-3 text-sm font-semibold">{{ member.name }}</p>
+          <p class="text-xs text-[rgb(var(--sn-text-muted))]">{{ member.role }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
 <!-- CTA -->
 <section class="pb-24 sm:pb-32">
   <div class="mx-auto max-w-5xl px-6 lg:px-8">

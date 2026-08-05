@@ -17,6 +17,7 @@ export type IconName =
 @Component({
   selector: 'sn-icon',
   standalone: true,
+  host: { class: 'inline-flex shrink-0' },
   template: `
     <svg
       [attr.viewBox]="'0 0 24 24'"
@@ -25,7 +26,7 @@ export type IconName =
       stroke-width="1.75"
       stroke-linecap="round"
       stroke-linejoin="round"
-      class="shrink-0"
+      class="h-full w-full"
     >
       @switch (name()) {
         @case ('zap') {

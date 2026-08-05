@@ -36,6 +36,12 @@ interface Step {
   description: string;
 }
 
+interface TeamMember {
+  name: string;
+  role: string;
+  initials: string;
+}
+
 @Component({
   selector: 'sn-home',
   standalone: true,
@@ -141,27 +147,35 @@ export class HomeComponent implements OnInit {
     { value: '< 60s', label: 'Average checkout time' },
   ];
 
+  protected readonly team: TeamMember[] = [
+    { name: 'Numan Ahmad', role: 'Co-founder & CEO', initials: 'NA' },
+    { name: 'Muhammad zahid khubaib', role: 'Head of Engineering', initials: 'MZK' },
+    { name: 'Usman ali', role: 'Head of Design', initials: 'UA' },
+    { name: 'Junaid rehan', role: 'Head of Customer Success', initials: 'JR' },
+    { name: 'Saif Ali', role: 'Staff Engineer, Platform', initials: 'SA' },
+  ];
+
   protected readonly testimonials: Testimonial[] = [
     {
       quote:
         'We shipped our client\'s marketing site in an afternoon instead of two weeks. The code quality is genuinely production-ready.',
-      name: 'Maya Ellison',
+      name: 'Ayesha Malik',
       role: 'Founder, Northwind Studio',
-      initials: 'ME',
+      initials: 'AM',
     },
     {
       quote:
         'Orbit Admin saved us from building an internal dashboard from scratch. Clean components, easy to theme.',
-      name: 'Devon Okafor',
+      name: 'Bilal Ahmed',
       role: 'Staff Engineer, Lucent',
-      initials: 'DO',
+      initials: 'BA',
     },
     {
       quote:
         'Lifetime updates is the detail that sold me. We bought once and it still gets framework upgrades a year later.',
-      name: 'Priya Nair',
+      name: 'Hira Sheikh',
       role: 'Design Lead, Vertex Labs',
-      initials: 'PN',
+      initials: 'HS',
     },
   ];
 }
