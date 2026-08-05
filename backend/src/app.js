@@ -17,6 +17,9 @@ const defaultAllowedOrigins = [
   'http://localhost:4200',
   'https://sparknode.app',
   'https://spark-node-1.onrender.com',
+  'https://assistancetogrow.online',
+  'https://www.assistancetogrow.online',
+
 ];
 
 function getAllowedOrigins() {
