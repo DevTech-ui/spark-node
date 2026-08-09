@@ -86,7 +86,7 @@ export class FeaturesComponent implements OnInit {
         'Commercial license on every purchase',
         'Implementation support from the team that built it',
         'Lifetime updates at no extra cost',
-        '14-day refund policy, no questions asked',
+        'No cash refunds — store credit (points) or a product exchange instead',
       ],
     },
   ];
