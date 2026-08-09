@@ -1,6 +1,7 @@
 /why-sparknode
 /about
 /contact
+/privacy-policy
 /login
 /register
 /checkout/success

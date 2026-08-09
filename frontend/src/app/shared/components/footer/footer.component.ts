@@ -38,5 +38,9 @@ export class FooterComponent {
         { label: 'Create account', path: '/register' },
       ],
     },
+    {
+      title: 'Legal',
+      links: [{ label: 'Privacy Policy', path: '/privacy-policy' }],
+    },
   ];
 }
